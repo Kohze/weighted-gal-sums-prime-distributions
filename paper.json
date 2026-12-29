@@ -1,0 +1,85 @@
+{
+  "id": "Weighted-Gal-Sums-and-Prime-Distributions",
+  "title": "Which weighted Gál sums determine a prime distribution?",
+  "authors": [
+    {
+      "given_name": "Robin",
+      "family_name": "Gounder",
+      "affiliations": [
+        "Vaionex Corporation"
+      ],
+      "correspondence": "robin@vaionex.com"
+    },
+    {
+      "given_name": "Samuel",
+      "family_name": "Schmidt",
+      "affiliations": [
+        "Vaionex Corporation",
+        "Cornell University"
+      ]
+    }
+  ],
+  "date": "2026-12-29",
+  "abstract": "Which exponents suffice to recover a limiting prime distribution from weighted Gál sums? Under a bounded second moment we give a necessary and sufficient sampling condition. At a single exponent we recover a rescaled prime count and give sharp bounds for the difference between the counts of two prime sets.",
+  "scope": "The kernels act on squarefree integers. The comparison at negative error exponents assumes positive lower relative densities. The endpoint interpolation and the asymptotic inversion rely on the written arguments.",
+  "keywords": [
+    "Gál sums",
+    "GCD matrices",
+    "prime distributions",
+    "inverse problems",
+    "Mellin transforms"
+  ],
+  "pages": 12,
+  "pdf": {
+    "path": "Weighted-Gal-Sums-and-Prime-Distributions.pdf",
+    "sha256": "e320213a7f7c1b1e21b7f1bde1cef0f628847ab3eca036b54ded6fd640556bdc",
+    "bytes": 311875
+  },
+  "tex": {
+    "path": "Weighted-Gal-Sums-and-Prime-Distributions.tex",
+    "sha256": "960b8f2459a7c97fef736e2721d13a283a1eeab4153fdd1840ef2292ea89db85",
+    "bytes": 44895
+  },
+  "pdf_url": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/releases/download/v1.0.0/Weighted-Gal-Sums-and-Prime-Distributions.pdf",
+  "tex_url": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/releases/download/v1.0.0/Weighted-Gal-Sums-and-Prime-Distributions.tex",
+  "source_directory": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/tree/v1.0.0",
+  "computations": [
+    {
+      "program": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/checks/replay.py",
+      "record": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/evidence/extensions.json"
+    },
+    {
+      "program": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/checks/replay.py",
+      "record": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/evidence/kernel.txt"
+    },
+    {
+      "program": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/checks/replay.py",
+      "record": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/evidence/lean.txt"
+    },
+    {
+      "program": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/checks/replay.py",
+      "record": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/evidence/numerical.json"
+    },
+    {
+      "program": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/checks/replay.py",
+      "record": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/evidence/review.json"
+    }
+  ],
+  "lean_sources": [
+    "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/MovingDisk.lean",
+    "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/OrderProfile.lean",
+    "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/PrimeCharacter.lean",
+    "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/PrimeTransfer.lean",
+    "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/Recovery.lean",
+    "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/ScaleAverage.lean",
+    "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/SharpComparison.lean",
+    "https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/TensorSupport.lean"
+  ],
+  "citation": "Weighted-Gal-Sums-and-Prime-Distributions.bib",
+  "release": "https://github.com/Kohze/weighted-gal-sums-prime-distributions/releases/tag/v1.0.0",
+  "version": "v1.0.0",
+  "status": "preprint",
+  "resource_type": "report",
+  "ai_disclosure": "OpenAI Codex contributed substantially to source discovery, literature synthesis and mathematical exposition. Its contributions also included developing and checking proofs, writing Lean formalizations, and designing and running numerical experiments. The main theorems rely on written arguments and await independent review.",
+  "companion": "https://github.com/Kohze/prime-moments-multiplicative-resonance/releases/tag/v1.0.0"
+}

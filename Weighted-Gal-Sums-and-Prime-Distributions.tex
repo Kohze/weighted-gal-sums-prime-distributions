@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=ink,linkcolor=ink,pdfencoding=auto,bookmarksopen=false]{hyperref}
+\hypersetup{
+  pdftitle={Which weighted Gál sums determine a prime distribution?},
+  pdfauthor={Robin Gounder and Samuel Schmidt},
+  pdfsubject={Research preprint, 29 December 2026, version 1.0.0},
+  pdfkeywords={Gál sums, GCD matrices, prime distributions, inverse problems, Mellin transforms}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Weighted G\'al sums and prime distributions}
+\fancyhead[R]{\small\color{sea}R. Gounder and S. Schmidt}
+\fancyfoot[R]{\textcolor{ink}{\thepage}}
+\fancyfoot[L]{\footnotesize\color{ink}29 December 2026}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\asym}{\asymp}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom
+\allowdisplaybreaks[2]
+\title{\vspace{-32pt}\bfseries\color{ink}Which weighted G\'al sums determine\\[3pt] a prime distribution?}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small Research preprint\quad 29 December 2026\quad v1.0.0\vspace{-5pt}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let nonnegative weights on primes have uniformly bounded second moment on initial segments. We characterize the sets of exponents for which existence of normalized extremal G\'al limits forces convergence of the empirical prime law. For distinct $s$ in $(1/2,1)$ the criterion is divergence of $\sum_s(2-1/s)$. The limits then determine the law. At a single exponent we recover the density of a rescaled counting sequence with a sharp cube-root loss in the error. For prime subsets, comparable spectral extrema force the counts up to $X$ to differ by at most $O(X^{(2+s)/3}/(\log X)^{2/3})$, and we construct sets attaining this order. For a known alphabet consisting of zero and $m$ positive values, exactly $m$ suitably chosen exponents suffice. The proof combines a binary entropy optimization, an explicit inverse convolution and interpolation with frequency-dependent Blaschke factors.
+\par\medskip\noindent\textit{Keywords.} Gál sums, GCD matrices, prime distributions, inverse problems, Mellin transforms.
+\end{abstract}
+
+\section{An inverse problem for weighted G\'al sums}
+
+Let $a_p\ge0$ for every rational prime $p$. Our standing condition is
+\begin{equation}\label{l2}
+ \sup_{x\ge2}\frac1{\pi(x)}\sum_{p\le x}a_p^2<\infty .
+\end{equation}
+Write $\mu_x=\pi(x)^{-1}\sum_{p\le x}\delta_{a_p}$. For squarefree positive integers $m,n$ and $1/2<s<1$ put
+\[
+ K_s(m,n)=\prod_{p\mid mn/(m,n)^2} a_pp^{-s}.
+\]
+Thus a prime contributes only when it divides exactly one entry. On sets of $N$ distinct squarefree integers let $\Lambda_s(N)$ denote the supremum of the largest eigenvalue and $\Gamma_s(N)$ the supremum of the sum of all entries divided by $N$. Both are finite since $a_p\ll\sqrt{p/\log p}$ and hence only finitely many local off-diagonals exceed one. For either choice $Q$ define
+\[
+ C_s(N)=\frac{(\log L)^s}{L^{1-s}}\log Q_s(N),\qquad L=\log N,
+\]
+for $N\ge3$. The choice of $Q$ may vary with $s$ but is fixed as $N$ varies.
+
+\begin{theorem}[Sampling the prime law]\label{sampling}
+Let $E\subset(1/2,1)$. The following are equivalent.
+\begin{enumerate}
+\item $\displaystyle\sum_{s\in E}(2-1/s)=\infty$, with sums over finite subsets used for an arbitrary set.
+\item For every system satisfying \eqref{l2}, existence of a finite limit $C_s=\lim C_s(N)$ at each $s\in E$ forces weak convergence of $\mu_x$.
+\end{enumerate}
+When the condition holds, the constants determine the law uniquely. When it fails, one can have all the tested limits, for both extrema, with two distinct subsequential prime laws. One can also have distinct convergent laws with identical tested limits.
+\end{theorem}
+
+For example, after discarding finitely many terms the exponents $s_j=(2-1/j)^{-1}$ suffice whereas $s_j=(2-1/j^2)^{-1}$ do not. For bounded weights any infinite set suffices. For arbitrary bounded weights no fixed finite set suffices, even if all the weights lie in $[1,2]$.
+
+Define the binary entropy $H(u)=-u\log u-(1-u)\log(1-u)$ with $0\log 0=0$ and put
+\[
+ \Phi(v)=\max_{0\le u\le1}\{2v\sqrt{u(1-u)}-H(u)\},
+ \qquad I_s=\int_\R e^w\Phi(e^{-sw})\dd w.
+\]
+At a fixed exponent write $r_p=p/a_p^{1/s}$, with $r_p=\infty$ for zero weight, and $A_s(X)=\#\{p:r_p\le X\}$.
+\begin{theorem}[One exponent]\label{one}
+The limits below exist together and satisfy
+\begin{equation}\label{density}
+ \frac{\log X}{X}A_s(X)\longrightarrow d
+ \quad\Longleftrightarrow\quad
+ C_s(N)\longrightarrow C=\frac{(dI_s)^s}{s^s(1-s)^{1-s}} .
+\end{equation}
+This holds for both extrema, including $d=0$. If $\mu_x$ converges weakly to $\mu$, then $d=\int a^{1/s}\dd\mu(a)$.
+
+For $C>0$ and $0<\delta<1$,
+\begin{equation}\label{rate}
+ C_s(N)=C+O((\log L)^{-\delta})\quad\Longrightarrow\quad
+ \frac{\log X}{X}A_s(X)=d+O((\log X)^{-\delta/3}).
+\end{equation}
+The exponent $\delta/3$ cannot be increased in general, even for zero-one weights.
+\end{theorem}
+For a prime subset its indicator gives $A_s(X)$ equal to the ordinary counting function of that subset. In particular one extremum detects existence of relative prime density. Theorem~\ref{alphabet} gives the sharp finite-alphabet version.
+
+\begin{theorem}[Sharp comparison between two prime sets]\label{comparison}
+Let $\Lambda_{s,i}$ be the spectral extrema for the indicators of prime sets $\mathcal A_i$, and $A_i(X)$ their prime counts. Fix $1/2-s\le\theta<1-s$. For $\theta<0$ assume both sets have positive lower relative prime density. Suppose that for a constant $c$,
+\[
+ \log\Lambda_{s,1}(N)-\log\Lambda_{s,2}(N)=c+O((\log N)^\theta).
+\]
+Then
+\begin{equation}\label{power}
+ |A_1(X)-A_2(X)|\ll
+ \frac{X^{(2+s+\theta)/3}}{(\log X)^{(2+\theta)/3}} .
+\end{equation}
+For each such $\theta$ this order is attained along a subsequence by two sets each of relative density $1/2$. For $\theta>0$ the same assertion, including sharpness, holds for the equal-coefficient extrema.
+\end{theorem}
+In particular two spectral extrema comparable within constant factors for all $N$ force a power saving in the difference of the prime counts, with no density assumption. At the other extreme, a log ratio approaching its limit at rate $(\log N)^{1/2-s}$ yields the power $X^{5/6}$ up to the displayed logarithm for sets of positive lower density. The proof keeps the explicit constant in the spectral optimization.
+
+\heading{An input used in the companion paper.}
+The companion paper~\cite{companion} uses the following observation. The equivalence \eqref{density} and the rate implication \eqref{rate} use only $r_p\to\infty$ and $A_s(X)\ll X/\log X$ for the sequence at the fixed exponent. In particular they still apply if a change of weights preserves those two conditions but loses \eqref{l2}. The formula for $d$ from a weak prime law uses \eqref{l2} separately.
+
+\heading{Context.}
+The product formulation of generalized GCD sums appears in Aistleitner, Berkes and Seip~\cite{ABS}. Gounder and Schmidt~\cite{GS} give a local operator formula with vanishing relative error above $1/2$ for the unweighted spectral extremum. Here the binary support estimate treats sparse and nonuniform prime weights, with an explicit additive correction and a rate in the logarithm. We prove it directly and use it in the inverse direction. The criterion in Theorem~\ref{sampling} resembles the full M\"untz theorem~\cite{BE}, since with a second moment the distance of the tested moment to two matters. A moment uniqueness theorem alone would not justify convergence. Prime weights can change with the scale at which they are sampled. Section~\ref{scales} rules out such changes by a translated counting identity and a complex interpolation argument.
+
+\section{The support penalty}
+Fix $s$ and suppress it in the notation. Ignore infinite $r_p$. Set
+\[
+ y=P^{-s},\quad n(P)=P/\log P,\quad
+ F(y)=y\sum_p\Phi((P/r_p)^s),\qquad J(P)=F(y)/(y n(P)).
+\]
+From \eqref{l2}, $A(X)\ll X/\log X$ for large $X$. Indeed count $p\le X$ trivially and sum $a_p^2(X/p)^{2s}$ for $p>X$ in dyadic intervals. Moreover $r_p\to\infty$.
+Since $H(u)\ge-\log\max(u,1-u)\ge\min(u,1-u)$, maximizing $2v\sqrt H-H$ gives
+\[
+ 0\le \Phi(v)\le\min(v,v^2).
+\]
+In particular $J(P)$ is bounded by geometric summation, and $0<I_s<\infty$ since $\Phi(v)\ge v-\log 2$.
+
+Write $u=e^x/(2\cosh x)$ for $x\ge0$, interchanging the states if needed. The maximand is $v\sech x-\log(2\cosh x)+x\tanh x$, with derivative $(x-v\sinh x)/\cosh^2 x$. Thus for $v\ge1$ the maximizing $x$ is zero, and for $0<v<1$ it is the unique positive solution to $v=x/\sinh x$. The maximizing entropy is continuous in $v$, and $\Phi'(v)=\sech x$, continuously through $v=1$. At $v=0$ take a point mass. Write $H_0$ for the sum of the maximizing entropies at $v=(P/r_p)^s$. Each entropy is at most $\min(\log 2,4v^2)$ by nonnegativity of the maximum. Consequently $F$ is differentiable and convex with $-F'(y)=H_0$. Indeed each summand is a supremum of affine functions of $y$, and the derivatives are summable uniformly on compact positive intervals.
+
+\begin{lemma}[Finite support precision]\label{penalty}
+Put $t_p=r_p^{-s}$ and $\mathcal B=\sum_p(\log(1+t_p)-t_p)$, an absolutely convergent sum. Write $\mathcal B_\Lambda=\mathcal B$, $\mathcal B_\Gamma=0$, $E_\Lambda(P)=P^{1/2-s}$ and $E_\Gamma(P)=\log P$. Then
+\begin{equation}\label{pen}
+ \sup_{N\ge1}\{\log Q(N)-y\log N\}=F(y)+\mathcal B_Q+O(E_Q(P)).
+\end{equation}
+The lower comparison uses a test of log size at most $H_0+C_0\sqrt P$ and log quotient at least $F(y)+\mathcal B_Q+yH_0-O(E_Q(P))$ for some fixed $C_0$. For the spectral version its log size is at least $A(P)\log 2-O(1)$. For any fixed sufficiently small $y_0>0$ and $L=\log N\to\infty$,
+\begin{equation}\label{finite}
+ \log Q(N)=\mathcal B_Q+\inf_{0<y\le y_0}\{F(y)+yL\}
+    +\begin{cases}O((L\log L)^{1/2-s})&(Q=\Lambda),\\ O(\log L)&(Q=\Gamma).\end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $q=2/(1+y)$, for $y$ small. The two-site matrix with diagonal one and off-diagonal $t=t_p\le1$ is positive semidefinite. Its bilinear norm on $\ell^q\times\ell^q$ equals its quadratic maximum by Cauchy--Schwarz. On a Euclidean unit test $(\sqrt u,\sqrt{1-u})$, the squared $q$-norm is at least $\exp(y H(u))$ by Jensen. Write $a=2\sqrt{u(1-u)}$. Thus the log norm is bounded by the maximum of $\log(1+ta)-yH(u)$ and hence by $y\Phi(t/y)$. Nonnegative tests suffice.
+
+If $2y\le t\le1$, concavity of the logarithm gives
+\[
+ \log(1+ta)\le\log(1+t)-\frac{t}{1+t}(1-a).
+\]
+Since $\Phi(1)=1-\log2$ by the local calculation, $\log2-H(u)\le1-a$. Thus the upper bound improves to $\log(1+t)-y\log2=y\Phi(t/y)+\log(1+t)-t$. On $t<2y$ the correction costs $O(\sum_{t_p<2y} t_p^2)=O(y^2 n(P))$ by the count bound. The finitely many $t>1$ admit the row estimate $\log(1+t)$, losing $O(y)$ in total. Iteration of these bilinear bounds over the prime coordinates of a finite test, taking the $q$ norms of the slices, gives the product bound. Unused factors may be included since the local norms are at least one. A Euclidean unit vector supported on $N$ points has squared $q$-norm at most $N^y$. We have proved
+\begin{equation}\label{upperfinite}
+ \log\Lambda(N)\le F(y)+\mathcal B+y\log N+O(y+y^2 n(P)).
+\end{equation}
+
+For the converse take a finite truncation including all $r_p\le P$, with omitted $F$, entropy and absolute correction each at most $y$, possible by convergence. At each retained site choose the maximizing pair $(u,1-u)$ with $u\le1/2$. Tensor their square roots into a Euclidean unit vector. For $t\ge y$ the pair is uniform and the local log energy is exactly $\log(1+t)$. On $t<y$ the Taylor error and the corresponding correction together cost $O(y^2 n(P))$. The product energy $Z$ therefore satisfies
+\[
+ \log Z=F(y)+\mathcal B+yH_0+O(y+y^2 n(P)).
+\]
+
+Sample pairs of indices independently over sites, locally with probability proportional to the product of the two vector entries and the corresponding matrix entry. On either side let $I=\sum I_p$ be the negative log squared amplitude. For some fixed $\alpha>0$ we have
+\begin{equation}\label{info}
+ \ex I=H_0+O(1+y n(P)),\qquad \sum_p\ex[I_p^2 e^{\alpha I_p}]\ll n(P).
+\end{equation}
+The local probability of the minority site is $(u+t\sqrt{u(1-u)})/(1+2t\sqrt{u(1-u)})$. The local mean differs from $H(u)$ by at most $O(t\sqrt u(1+|\log u|))$. The tilted second moment is $O((u+t\sqrt u)u^{-\alpha}(1+|\log u|^2))$ since $-\log(1-u)\ll u$. At $r_p\le P$ the pair is uniform, with no mean error. At $r_p>P$ write $v=t/y<1$. We have $u\le H(u)\le4v^2$. The two bounds are $O_\alpha(yv^{2-4\alpha})$ and $O_\alpha(v^{2-4\alpha})$ for sufficiently small $\alpha$, absorbing logarithms by $u^{-\alpha}$. Choose $s(2-4\alpha)>1$ and sum on dyadic intervals to prove \eqref{info}.
+
+For $0<z\le\alpha$, the elementary Taylor upper bound on $e^{zI_p}$ gives $\log\ex e^{z(I-\ex I)}\le C z^2 n(P)$ by independence and \eqref{info}. Take $z=(\log P)/\sqrt P$. As $y n(P)=o(\sqrt P)$, a sufficiently large $C_0$ makes both sides survive the deletion $I>H_0+C_0\sqrt P$ with joint probability at least $1-O(P^{-2})$ by Markov's inequality. Each remaining squared amplitude is between $\exp(-H_0-C_0\sqrt P)$ and $2^{-A(P)}$. To see the lower bound on log size, the $A(P)$ uniform coordinates have uniform marginal under the pair experiment and are independent across primes. A surviving marginal probability at least $1/2$ requires at least $2^{A(P)-1}$ different projections. The total squared norm is at most one, so normalization only increases the energy. This proves the spectral test bound.
+
+For equal coefficients omit $t>1$ in the construction at cost $O(1)$ and bin the nonzero surviving amplitudes into ranges of ratio $e$. There are $O(n(P)+1)$ bins since $H_0\ll n(P)$. Positive semidefiniteness bounds the full surviving energy by the bin count times the sum of within-bin energies, by Cauchy--Schwarz. Some bin thus retains the quotient up to this factor. Entrywise positivity allows equal weights there at cost at most $e^2$. This proves the second test bound, and subtracting the support penalty proves \eqref{pen}.
+
+For large $L$, choose $P$ with $H_0+C_0\sqrt P=L$ by continuity and divergence of the second summand. Then $L\ll n(P)$, $P\ll L^2$ and $P\gg L\log L$. The test fits and $y(L-H_0)=O(P^{1/2-s})$. Use zero padding for the spectral test. For equal weights take as many copies as fit, each multiplied by a different fresh prime, then fill remaining places arbitrarily. Within each copy all entries are unchanged and the copies fill at least half the target, so the log cost is at most $\log 2$. At this particular choice of $y$ the lower bound is $F(y)+\mathcal B_Q+yL-O(E_Q(P))$.
+
+For the matching upper bound in \eqref{finite}, the infimum is attained at a point with $P\gg L\log L$ if infinitely many marks are positive. Indeed $H_0$ is continuous, tends to infinity and $F'=-H_0$, so $H_0=L$ gives a minimizer. If only finitely many marks are positive take $y\downarrow0$ for large $L$. Apply \eqref{upperfinite} at this minimum or along the minimizing sequence.
+\end{proof}
+
+\heading{Formal check and an alternate binary calculation.}
+The file \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/TensorSupport.lean}{\texttt{TensorSupport.lean}} proves the support cost, tensorization over a finite tree of kernels, and the entropy lower bound including zero coordinates. It also checks the large-entry comparison by a direct inequality. If $0<r\le1$ is the smaller amplitude divided by the larger, multiplying $H(u)+1-2\sqrt{u(1-u)}-\log2$ by $1+r^2$ gives
+\[
+ G(r)=(1+r^2)\log((1+r^2)/2)-2r^2\log r+(1-r)^2 .
+\]
+Here $G(1)=0$ and $G'(r)=2r\log((1+r^2)/(2r^2))+2(r-1)\le0$, since $e^z\ge1+z+z^2/2$ at $z=1/r-1$. This proves the binary inequality used in \eqref{upperfinite}. The endpoint $r=0$ follows directly. The concentration and asymptotic estimates in this lemma are written arguments.
+
+\begin{lemma}\label{dual}
+The limits $C=\lim C_s(N)$ and $J=\lim J(P)$ exist together, and
+\begin{equation}\label{leg}
+ J=s(1-s)^{(1-s)/s}C^{1/s}.
+\end{equation}
+For positive limits, errors $O((\log L)^{-\delta})$ and $O((\log P)^{-\delta})$ are equivalent for $0<\delta<1$.
+\end{lemma}
+\begin{proof}
+Suppose first $C$ exists. Set $L=r n(P)$ in \eqref{pen}. On compact positive $r$ intervals the penalized expression normalized by $y n(P)$ is $Cr^{1-s}-r+o(1)$ uniformly, with rounding mesh at most $1/n(P)$. For large $r$ the linear cost dominates since $\log L\ge\log n(P)$. Small $r$ cost arbitrarily little by eventual monotonicity of $L^{1-s}/(\log L)^s$ and the convergence upper bound, with bounded $N$ harmless. Maximizing over $r\ge0$ gives \eqref{leg}. For $C>0$ the maximum is in a compact positive interval. Replacing the logarithmic denominator costs $O(\log\log P/\log P)$ there, absorbed for $\delta<1$, giving the rate.
+
+Conversely, when $J>0$, convexity and the limit
+\[
+ F(uy)/(y n(P))\longrightarrow J u^{1-1/s}\qquad (u>0)
+\]
+give $H_0/n(P)\to r_0=(1-s)J/s$ by the difference quotients at $(1\pm\eps)y$. At the choice $L=H_0+C_0\sqrt P$ of Lemma~\ref{penalty} this gives $n(P)\sim L/r_0$.
+
+Thus at this choice the log quotient is bounded below by $F(y)+yL-O(\log L)$. The upper bound is $F(y)+yL+O(1)$ for every small $y$. For $P=u L\log L$ with $u$ in compact positive intervals,
+\[
+ \frac{F(y)+yL}{L^{1-s}/(\log L)^s}
+    =u^{-s}+J u^{1-s}+o(1).
+\]
+The minimum is $J^s/(s^s(1-s)^{1-s})$ at $u=1/r_0$. Use this $u$ for the upper bound and the minimum as a lower bound at the entropy choice. The error is uniformly $O((\log L)^{-\delta})$ under the rate hypothesis. No differentiation of a remainder is required. If $J=0$, take $u$ arbitrarily large but fixed in the upper bound and use $Q\ge1$.
+\end{proof}
+
+\section{Inverting the entropy kernel}
+For $1<\Re z<2$ define $M(z)=\int_0^\infty\Phi(v)v^{-1-z}\dd v$. Two integrations by parts give $z(z-1)M(z)=\int v^{1-z}\dd\Phi'(v)$. Indeed $\Phi'(v)=O(v)$ at zero and is continuous at one. For $0<v<1$ put $w=-\log v=\log(\sinh x/x)$. Direct differentiation gives
+\[
+ \Phi''(v)=D(w)=\frac{\tanh^3 x}{x-\tanh x},\qquad
+ z(z-1)M(z)=\int_0^\infty e^{-(2-z)w}D(w)\dd w.
+\]
+Writing $t=\tanh x$, we have $1/D=(\operatorname{arctanh}t-t)/t^3
+=1/3+t^2/5+t^4/7+\cdots$. Thus $D$ decreases from three to zero, and $\rho=-dD$ has mass three on $(0,\infty)$. Integrating once more,
+\begin{equation}\label{mellin}
+ M(z)=\frac{3-\int_0^\infty e^{-(2-z)w}\dd\rho(w)}{z(z-1)(2-z)}.
+\end{equation}
+The subtracted term has modulus strictly below three, uniformly on each vertical line inside the strip.
+
+Put $\partial=d/du$ and define
+\[
+ b(u)=e^{-u}A(e^u),\quad f(u)=e^{-u}\sum_p\Phi((e^u/r_p)^s),\quad
+ \omega=\sum_p r_p^{-1}\delta_{\log r_p},\quad k(v)=e^{-v}\Phi(e^{sv}).
+\]
+Here $uf(u)=J(e^u)$. The functions $f,b$ are bounded, $k,k'$ decay exponentially, $\omega$ has bounded mass on unit intervals, $f=k*\omega$ and $(1+\partial)b=\omega$. With Fourier phase $e^{-i\xi v}$, \eqref{mellin} gives
+\[
+ \widehat k(\xi)=s^{-1}M((1+i\xi)/s)
+ =\frac{s^2(3-\widehat\eta(\xi))}{(1+i\xi)(1-s+i\xi)(2s-1-i\xi)},
+\]
+where $\eta$ is the image of $e^{-(2-1/s)w}\dd\rho(w)$ under $w\mapsto-w/s$. Consequently
+\begin{equation}\label{inverse}
+ b=(1-s+\partial)(2s-1-\partial)(\nu*f),\qquad
+ \nu=\frac1{3s^2}\sum_{j\ge0}(\eta/3)^{*j}.
+\end{equation}
+The zeroth term is a point mass. The measure $\nu$ on $(-\infty,0]$ has an exponential moment since a sufficiently small exponential tilt preserves $\|\eta\|<3$. To verify \eqref{inverse}, apply its right side first to $k$ in place of $f$. Fourier transformation gives $1/(1+i\xi)$, the transform of $e^{-v}\ind_{v\ge0}$. Convolve with finite truncations of $\omega$ and pass to distributions by the exponential bounds. At frequency zero, $(1-s)(2s-1)\nu(\R)=1/I_s$.
+
+If $uf(u)\to J$, then uniformly for $|v-u|\le1$,
+\[
+ (\nu*f)(v)=\nu(\R)J/u+o(1/u).
+\]
+Only arguments $\ge u-1$ occur. For $uf(u)=J+O(u^{-\delta})$ the last error is $O(u^{-1-\delta})$ by the first moment of $\nu$. Average $b$ on either side of $u$ against a smooth nonnegative bump of integral one supported in $(0,1)$, scaled to width $0<h\le1$ and reflected on the left. Moving derivatives to these tests in \eqref{inverse} gives both averages as $J/(u I_s)+o(1/u)$ for fixed $h$, or $J/(u I_s)+O(u^{-1-\delta}h^{-2})$ with the rate. By monotonicity of $e^v b(v)$, $b(u)$ lies between $e^{-h}$ times the left average and $e^h$ times the right average. Send $h$ to zero after the limit, or take $h=u^{-\delta/3}$. Conversely $ub(u)\to d$ gives $uf(u)\to dI_s$ by $f=(k+k')*b$, using dominated convergence on $|v|\le u/2$ in the convolution and exponential tails elsewhere. Lemma~\ref{dual} now gives \eqref{density} and \eqref{rate}.
+
+\subsection{A sharp example on the primes}
+Take $h_n=n^{-\delta/3}$ for large integers $n$, and $\psi$ equal to $1,-2,1$ on successive thirds of $[0,1)$, zero elsewhere. For $0<\eps<1/4$ use
+\[
+ q(v)=1/2+\eps\sum_n\psi((v-n)/h_n).
+\]
+The marks are successive increments of the floor of $\sum_{p\le X}q(\log p)$. They are binary and the cumulative rounding discrepancy is at most one. For either $K=k$ or $K(v)=e^{-v}\ind_{v\ge0}$, the corresponding function $g=f$ or $b$ satisfies
+\[
+ ug(u)=u\int_{\log 2}^\infty K(u-v)q(v)\,\frac{dv}{v}
+          +O(e^{-c\sqrt u}).
+\]
+Indeed discard $|u-v|>u/2$ by exponential decay and bounded mass per unit interval of $\sum p^{-1}\delta_{\log p}$. Split at the $O(u)$ jumps and at $u$. Apply partial summation to $e^{-v}K(u-v)$, whose value and derivative on each piece are $O(e^{-v})$, using the classical prime number theorem with error $O(Xe^{-c_0\sqrt{\log X}})$ and the rounding bound. Polynomial losses are absorbed by reducing $c$.
+
+The constant part contributes $\frac12\int K+O(1/u)$. For $k$, the derivative is locally Lipschitz and $|k''(v)|\ll e^{-c_1|v|}$ almost everywhere by $D\le3$ and the derivative formula. On each central pulse the affine Taylor remainder of $uk(u-v)/v$ is $O(h_n^2 e^{-c_1|u-n|})$, with $c_1$ decreased if needed. The zero integral and first moment of $\psi$ give a total error $O(\sum_{n\asymp u} h_n^3 e^{-c_1|u-n|})=O(u^{-\delta})$. Truncated pulses at the window ends are exponentially small. Thus $uf(u)=I_s/2+O(u^{-\delta})$. At $u=n+h_n/3$ the one-sided kernel admits the same cancellations for completed pulses, but the current pulse contributes $\eps h_n/3+O(h_n^2)$. Hence $ub(u)-1/2\sim\eps h_n/3$ there. Lemma~\ref{dual} proves the claimed sharpness for both extrema.
+
+\subsection{Comparison at power precision}
+\begin{proof}[Proof of Theorem~\ref{comparison}]
+Apply the lower test of Lemma~\ref{penalty} for the first system and the upper bound for the second at the same support size. Its log size is $O(n(P))$, and for $\theta<0$ it is also $\gg n(P)$ by the projection bound and the lower density hypothesis. Interchange the systems. Since $E_Q(P)=O(n(P)^\theta)$ in the asserted cases, we obtain for $c'=c-\mathcal B_{Q,1}+\mathcal B_{Q,2}$
+\[
+ F_1(P^{-s})-F_2(P^{-s})=c'+O(n(P)^\theta).
+\]
+In the notation of \eqref{inverse} this gives
+\[
+ f_1(u)-f_2(u)=c'e^{-(1-s)u}+O(e^{-(1-s-\theta)u}u^{-\theta})
+\]
+for large $u$, since $F(P^{-s})=P^{1-s}f(\log P)$. Convolution with $\nu$, supported on the negative half-line, preserves the error bound and multiplies the first exponential by a scalar. Crucially, $1-s+\partial$ annihilates this exponential. The smooth averages of $b_1-b_2$ over width $h$ therefore cost $O(h^{-2}X^{s+\theta-1}(\log X)^{-\theta})$ at $u=\log X$.
+
+Take $h=(X^{s+\theta-1}(\log X)^{1-\theta})^{1/3}$. For either prime subset the variation of $b_i$ on $[u-h,u+h]$ is $O(h/\log X)$ by the Brun--Titchmarsh bound~\cite{MV}, since the containing interval has length $\asymp h X$ and $\log(h X)\asymp\log X$. The change of the exponential prefactor costs the same by the prime number theorem. The two errors balance, proving \eqref{power}.
+
+\heading{Sharpness.}
+For each sufficiently large integer $n$ put
+$h_n=(e^{-(1-s-\theta)n} n^{1-\theta})^{1/3}$.
+Partition $[n,n+1)$ into $\lceil 1/h_n\rceil$ equal intervals. By the prime number theorem and pigeonholing, in one interval there are $3m_n$ primes with
+$m_n\asymp e^n h_n/n$, allowing us to take a subset of the available primes. Order these primes and form three consecutive groups of size $m_n$. Let $x_p=(e^n/p)^s$. Their three group means satisfy $x_1>x_2>x_3$. Use values
+\[
+ d_p=c_n,\ -1,\ 1-c_n\quad\text{respectively},\qquad
+ c_n=(x_2-x_3)/(x_1-x_3),
+\]
+and zero on all other primes. Thus $\sum d_p=\sum d_p x_p=0$ within each selected window. At the end of one of the first two groups the absolute partial sum is at least $m_n/2$.
+
+Use probabilities $q_p^\pm=1/2\pm d_p/4$ and take successive increments of the floors of the two cumulative sums. Each count has rounding error at most one. Complete windows have zero discrepancy from half the prime mass before rounding, and $m_n=o(e^n/n)$, so both sets have density $1/2$. At the indicated cuts their difference is $\gg m_n$, the size in \eqref{power}.
+
+To bound their spectral difference, cumulative rounding contributes a constant plus $O(y)$ to $F$. Indeed the signed rounding increments have bounded partial sums and their series weighted by $p^{-s}$ converges. The difference weight $p^{-s}-y\Phi(p^{-s}/y)$ decreases in $p$ by $\Phi'\le1$ and lies in $[0,y\log 2]$, so use partial summation. For $P=e^u$, all windows with $n+1\le u$ give zero contribution before rounding, since $\Phi$ is affine above one. On each remaining window Taylor expand $x\mapsto y\Phi(e^{-sn}x/y)$ about the middle group mean. Its derivative has Lipschitz constant at most $3e^{-2sn}/y$ by the bound on $D$. Both affine terms vanish, and the window contributes at most
+\[
+ O(m_n h_n^2 e^{-2sn}/y)=
+ O\left(e^{-s(n-u)}(e^n/n)^\theta\right).
+\]
+Since $\theta<1-s<s$, summing over $n>u-1$ gives $O(n(P)^\theta)$. Thus $F_1-F_2$ equals a fixed constant plus $O(n(P)^\theta)$, since $y=P^{-s}=O(n(P)^\theta)$. Here $n(P)=P/\log P$ as before.
+
+Finally take $P$ chosen at log budget $L$ in the proof of \eqref{finite} for the first set. Its maximizing entropy satisfies $H_0\asymp n(P)$ because the selected primes up to $P$ have maximizing entropy $\log2$ and density $1/2$. Hence $n(P)\asymp L$. Compare the lower estimate for this set with the upper estimate for the other at this particular $P$ and interchange the sets. The difference of the log extrema is the sum of the fixed rounding constant and $\mathcal B_{Q,1}-\mathcal B_{Q,2}$ up to $O(L^\theta)$ in the asserted cases. This proves sharpness.
+\end{proof}
+
+\section{Prime laws at changing scales}\label{scales}
+Consider any sequence $P\to\infty$. Passing to a subsequence we obtain local weak convergence in the first coordinate
+\begin{equation}\label{tangent}
+ \frac{\log P}{P}\sum_p\delta_{(\log(p/P),a_p)}
+ \longrightarrow e^x\dd x\,\nu_x(da),\qquad
+ \sup_{j\in\Z}\int_j^{j+1}\int(1+a^2)\dd\nu_x(a)\dd x<\infty.
+\end{equation}
+Indeed on each compact interval tightness follows from \eqref{l2} and the prime number theorem. The latter identifies the marginal, so disintegration gives probability measures $\nu_x$. The unit interval estimate follows by truncating the second moment and using the upper bound at $P e^{j+1}$ for each fixed $j$, with a limiting constant independent of $j$.
+
+For $t=1/s$ the image of the positive marks under $y=x-t\log a$ gives precisely the scaled count of $r_p/P$ in logarithmic coordinates. For $p>MP$ and $r_p\le CP$, the scaled mass is $O_{C,t}(M^{1-2/t})$ for $M\ge2$ by dyadic summation of $(CP/p)^{2/t}a_p^2$. The limiting contribution from $p<P/M$ is $O(1/M)$. These bounds justify the image limit for compact tests, extended by zero at $a=0$, and also for half-lines $y\le c$ at continuity points of the image. If $\mu_X\to\mu$, differences of initial segments show $\nu_x=\mu$ a.e., and the image has density $e^y\int a^t\dd\mu(a)$. This completes Theorem~\ref{one}.
+
+Conversely, if the tested limits exist, \eqref{density} gives the image $d_s e^y\dd y$ at every tested $s$, with $d_s$ from \eqref{density}. Dividing out the exponential gives for every Schwartz test $g$
+\begin{equation}\label{translated}
+ \int_{\R}\int_{a>0} a^t g(x-t\log a)\dd\nu_x(a)\dd x
+       = d_s\int_\R g(y)\dd y .
+\end{equation}
+This holds first for compact tests and then by absolute integrability using the positive image measure. We will show that these identities force $\nu_x$ to be independent of $x$.
+
+For $\phi\in C_c^\infty(\R\setminus\{0\})$ set
+\[
+ [F]_\phi=\int_{\R}\int_{a>0}
+   \left(\int_{\R}e^{-i\xi x}\phi(\xi)F(a,\xi)\dd\xi\right)\dd\nu_x(a)\dd x .
+\]
+Always integrate in $\xi$ first. On the compact frequency support, a bound $A(1+a^2)$ for $F$ and its first two frequency derivatives gives $|[F]_\phi|\ll_\phi A$ by two integrations by parts, using \eqref{tangent} with weight $(1+x^2)^{-1}$. In particular \eqref{translated} gives
+\begin{equation}\label{zeros}
+ [a^{t(1+i\xi)}]_\phi=0\qquad (t=1/s,\ s\in E).
+\end{equation}
+Here and below complex powers use the real logarithm of $a>0$.
+
+\subsection{Interpolation at the second moment}
+\begin{lemma}\label{moving}
+Suppose $\sum_{s\in E}(2-1/s)=\infty$. There is $c\in\{1,2\}$ such that for every test $\phi$ as above
+\begin{equation}\label{target}
+ [a^{u+ic\xi}]_\phi=0\qquad (0<\Re u<2).
+\end{equation}
+For bounded marks, infinitude of $E$ suffices.
+\end{lemma}
+\begin{proof}
+If the tested $t$ accumulate in $[1,2)$, then $[a^{t(1+i\xi)}]_\phi$ vanishes for all real $0<t<2$. Indeed it is holomorphic on the convex open set defined by $0<\Re(t(1+i\xi))<2$ throughout $\supp\phi$, by the pairing estimate on compact subsets, absorbing powers of $|\log a|$ into the margins. For bounded marks omit the upper inequality, allowing accumulation at two as well. Differentiate $j$ times at $t=1$ with test $\phi/(1+i\xi)^j$. This annihilates all derivatives at $u=1$ of the holomorphic function in \eqref{target} with $c=1$.
+
+It remains to consider distinct $t_j=2-\lambda_j$ with $\lambda_j\downarrow0$, $\sum\lambda_j=\infty$. Such an enumeration exists in the absence of other accumulation points. Fix $\phi$ and write $K=\supp\phi$. For all sufficiently late indices the nodes $w_j=\lambda_j(1+i\xi)$ lie in the disk $\mathcal D=\{w:|2w-1|<1\}$ uniformly for $\xi\in K$, since
+\[
+ 1-|2w_j-1|^2=4\lambda_j(1-\lambda_j(1+\xi^2))\ge 2\lambda_j .
+\]
+Discard the initial indices and renumber. Put $\zeta(w)=2w-1$, $\alpha_j=\zeta(w_j)$ and
+\[
+ B_n(\xi,w)=\prod_{j=1}^n\frac{\zeta(w)-\alpha_j}{1-\overline{\alpha_j}\zeta(w)},\qquad
+ S_n=\sum_{j=1}^n\lambda_j .
+\]
+For fixed $0<b<1$ and each $a>0$, integrate
+\begin{equation}\label{contour}
+ \frac1{2\pi i}\int_{\partial\mathcal D}
+   \frac{w^8 a^{2-w+2i\xi}B_n(\xi,b)}{(w-b)B_n(\xi,w)}\dd w.
+\end{equation}
+The residue at $b$ is $b^8 a^{2-b+2i\xi}$. At $w_j$ it is a smooth coefficient in $\xi$ times $a^{t_j(1+i\xi)}$. The nodes are distinct and avoid $b$ on a neighborhood of $K$ because $0\notin K$. Thus after pairing with $\phi$ the node residues vanish by \eqref{zeros}. Their coefficients need no uniform bound in $n$.
+
+We justify the pairing and show that the integral tends to zero after pairing. For a disk factor at $\zeta(b)$, one minus the squared modulus equals
+\[
+ \frac{(1-|\zeta(b)|^2)(1-|\alpha_j|^2)}
+ {|1-\overline{\alpha_j}\zeta(b)|^2}\gg_b\lambda_j .
+\]
+Its first two derivatives in $\xi$ are $O_b(\lambda_j)$, by the quotient rule. Hence the product and those derivatives are $O_b((1+S_n)^2e^{-c_b S_n})$, by omitting at most two factors when estimating the undifferentiated product.
+
+On the boundary, $|w-w_j|\gg_K |w|+\lambda_j$. Indeed the distance to the boundary is at least a constant times $\lambda_j$, and $|w_j|\ll_K\lambda_j$. Each reciprocal factor has modulus one. Its derivatives of orders $r=1,2$ are $O_K((\lambda_j/|w|)^r)$ for $w\ne0$, using the linear numerator and denominator and equality of their moduli. Thus the reciprocal product and its first two derivatives are $O_K((1+S_n)^2 |w|^{-2})$. Finally $\Re w=|w|^2$ there, so
+\[
+ a^{2-\Re w}(1+|\log a|^2)\ll (1+a^2)|w|^{-4}.
+\]
+For $a\le1$ use $2-\Re w\ge1$ and for $a>1$ maximize $e^{-|w|^2 v}v^2$ over $v=\log a\ge0$. The power $w^8$ absorbs all these losses. The pairing estimate bounds the paired integral by $O_{\phi,b}((1+S_n)^4e^{-c_b S_n})$. Formally one may truncate $x$ first, apply the residue identity and Fubini there, then remove the truncation with the integrable bound from \eqref{tangent} after two integrations by parts. The point $w=0$ has zero arc length.
+
+Let $n\to\infty$. The remaining residue gives \eqref{target} with $c=2$ for $u=2-b$. Holomorphy in the strip completes the proof.
+\end{proof}
+
+\heading{Formal check.}
+The file \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/MovingDisk.lean}{\texttt{MovingDisk.lean}} proves the disk identities, the finite decay estimate and convergence of the moving product, even with frequency varying by truncation within the stated node margin. It also checks the vanishing conclusion given the polynomial-times-exponential contour bound. The residue and frequency-derivative arguments establishing that bound are on paper.
+
+\subsection{Recovering all the marks}
+Take $u=1+i\theta$ in \eqref{target}. Fourier inversion in $\log a$ gives
+\[
+ [a\,G(\log a)e^{ic\xi\log a}]_\phi=0
+       \qquad(G\in C_c^\infty(\R)).
+\]
+The bound for the pairing before integration in $\theta$ is uniform in $\theta$, since frequency derivatives only differentiate $e^{ic\xi\log a}$. Fubini is justified after integrating in $\xi$ first, or by truncating $x$ as above. Multiply the integrand by the Taylor polynomials of $e^{-ic\xi\log a}$, absorbing monomials into $G$ and $\phi$. They converge with two frequency derivatives on the joint compact support. Absorb $1/a$ into $G$ as well. Thus $x\mapsto\int_{a>0}G(\log a)\dd\nu_x(a)$ has Fourier transform supported at zero. A distribution supported at a point is a finite sum of derivatives of a point mass. Its inverse here is a bounded polynomial, hence constant a.e. A countable dense family on compact intervals determines the restriction to positive marks outside one null set. The mass at zero follows by subtraction. Write the common law as $\mu$.
+
+Any two possible laws have equal tested moments by \eqref{translated}. Their moment difference $H(z)$ over positive marks is bounded holomorphic in $0<\Re z<2$ by \eqref{tangent}. Interior accumulation gives $H=0$ directly, and bounded support also permits accumulation at two. In the remaining case use the disk $|z-1|<1$. Divide $H$ by the first $n$ disk factors with zeros $t_j$ there. The quotient is still bounded by $\sup|H|$ by the maximum principle on circles tending to the boundary. At each interior point the product tends to zero by $\sum(2-t_j)=\infty$ and the disk factor identity above. Thus $H=0$. On $\Re z=1$ this gives equality of the Fourier transforms of the measures tilted by $a$ and sent to $\log a$. Fourier uniqueness and total mass recover the whole law. Finally \eqref{tangent} on $[-M,0]$, then $M\to\infty$, gives convergence of $\mu_P$ along every extracted sequence to this same law. This proves sufficiency in Theorem~\ref{sampling}.
+
+\section{Failure of sampling and finite alphabets}
+\subsection{A discrete obstruction}
+Suppose $\sum_j\lambda_j<\infty$ for all the tested $\lambda_j=2-t_j$, enumerated once. The following construction gives an explicit common support for two different laws. Put $b_j=e^{-\lambda_j}$ and
+\[
+ G(z)=(1-z)^2(z-e^{-2})\prod_j\frac{b_j-z}{1-b_j z}
+        =\sum_{k\ge0} c_k z^k\qquad (|z|<1).
+\]
+The product converges locally uniformly by $\sum(1-b_j)<\infty$, and is nonzero at zero. All coefficients are real. Its derivative after multiplication by $(1-z)^2$ is bounded, since each factor has modulus at most one, the individual derivative has modulus $(1-b_j^2)/|1-b_jz|^2$, and $|1-z|\le2|1-b_jz|$. This estimate for finite products passes to the limit. In particular $G'$ is bounded, so Parseval on increasing circles gives $\sum k^2|c_k|^2<\infty$ and Cauchy--Schwarz gives $\sum|c_k|<\infty$.
+The signed measure
+\[
+ \sigma=\sum_{k\ge0} c_k e^{-2k}\delta_{e^k}
+\]
+is nonzero, has finite absolute second moment, total mass $G(e^{-2})=0$ and tested moments $G(e^{-(2-t_j)})=0$. Normalize its positive and negative parts to obtain $\mu^+,\mu^-$. In fact their second moments also agree since $G(1)=0$ by continuity. For a finite list of $r$ tests take instead $r+2$ distinct points in $[1,2]$ and perturb the uniform law in both directions in the nullspace of the $r$ moment rows and the total mass row.
+
+\begin{lemma}\label{mix}
+Two distinct probability laws on $[0,\infty)$ with finite second moments and equal tested moments can be realized as subsequential prime laws in \eqref{l2} with all the tested limits. Either can also be realized as a convergent prime law.
+\end{lemma}
+\begin{proof}
+In $[2^j,2^{j+1})$, $j\ge1$, use the mixture $\theta_j\mu^+ +(1-\theta_j)\mu^-$ with $\theta_j=(1+\sin(\log j))/2$. Truncate marks above $j$ to $j$ and round down to a mesh $1/j$. For a fixed finite alphabet keep the exact marks instead. Round the resulting probabilities to counts in a word of length $j^6$, with each count error at most one, and repeat the word over consecutive primes in the block. The rounding error per word in the averaged second moment is $O(j^{-2})$ and an incomplete word costs at most $O(j^8)$ in the sum. Summing these polynomial errors gives \eqref{l2}.
+
+Along any sequence where the current $\theta_j$ tends to $\theta$, neighboring blocks at any fixed distance have the same limit. The discrete approximants converge weakly to the corresponding mixture by dominated convergence and the rounding bound. On every fixed compact logarithmic window, finitely many blocks enter, and the incomplete words are negligible by the prime number theorem. Thus \eqref{tangent} holds there with that constant mixture. The tail estimates following \eqref{tangent} give the common tested densities along all such sequences. The ordinary law has both stated subsequential limits since $\theta_j$ approaches both endpoints along subsequences. Constant choices of $\theta_j$ give the last assertion.
+\end{proof}
+This proves necessity and the remaining claims of Theorem~\ref{sampling}.
+
+\begin{theorem}[Known alphabet]\label{alphabet}
+For marks in $\{0,b_1,\ldots,b_m\}$, $0<b_1<\cdots<b_m$, take
+\[
+ h=(m+1/2)^{-1},\qquad t_i=(m+i)h,\qquad s_i=1/t_i,\qquad 1\le i\le m .
+\]
+Existence of the $m$ normalized limits is equivalent to convergence of all the relative prime frequencies. No smaller list guarantees this for every such assignment.
+\end{theorem}
+\begin{proof}
+Let $N_j(X)$ count primes with mark $b_j$ up to $X$, and put $B_j(u)=u e^{-u}N_j(e^u)$ for $u>0$, zero otherwise. These are bounded. Theorem~\ref{one} and $A_{s_i}(X)=\sum_j N_j(X b_j^{t_i})$ give
+\[
+ \sum_j b_j^{t_i}B_j(u+t_i\log b_j)=d_i+o(1).
+\]
+The omitted ratios $u/(u+t_i\log b_j)$ tend to one. Write $T_r g(u)=g(u+r)$, $X_j=b_j^h T_{h\log b_j}$. The determinant of the commuting matrix $(X_j^{m+i})_{ij}$ is
+$\prod_j X_j^{m+1}\prod_{i<j}(X_j-X_i)$.
+Each $X_j$ is invertible, and $\|X_i X_j^{-1}\|_\infty=(b_i/b_j)^h<1$ for $i<j$. The geometric series inverses preserve bounded functions tending to zero at positive infinity and send constants to constants. Apply the inverse to the equations with residuals defined on the whole line by the left sides minus the constants. Each $B_j$ tends to a limit. The prime number theorem gives the frequencies, including zero by subtraction. The converse follows from Theorem~\ref{one}. Fewer than $m$ moment rows together with total mass have a nontrivial nullspace. Perturb the uniform law and apply Lemma~\ref{mix}.
+\end{proof}
+
+\heading{Example.}
+In a degree $n$ number field the number of degree-one primes above $p$ takes values in $\{0,\ldots,n\}$. The $n$ exponents recover its frequency vector, although distinct splitting types can have identical degree-one counts. For a bounded real sequence of normalized Hecke eigenvalues, adding a fixed offset to make the sequence nonnegative gives another test. Agreement of the constants with a proposed distribution on any infinite list forces that distribution, after undoing the offset.
+
+\clearpage
+\section*{Generative AI disclosure}
+\addcontentsline{toc}{section}{Generative AI disclosure}
+OpenAI Codex contributed substantially to source discovery, literature synthesis and mathematical exposition. Its contributions also included developing and checking proofs, writing Lean formalizations, and designing and running numerical experiments. The main theorems rely on written arguments and await independent review.
+
+\section*{Data and code availability}
+\addcontentsline{toc}{section}{Data and code availability}
+The \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/releases/tag/v1.0.0}{version 1.0.0 release} includes the paper and its \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/Weighted-Gal-Sums-and-Prime-Distributions.tex}{\LaTeX{} source}. The GitHub repository \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/tree/v1.0.0}{\texttt{Kohze/weighted-gal-sums-prime-distributions}} contains the shared \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/tree/v1.0.0/lean}{Lean files}, \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/tree/v1.0.0/checks}{numerical checks} and \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/tree/v1.0.0/evidence}{recorded results} for both papers. The \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/README.md}{instructions} explain how to run the \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/checks/replay.py}{verification script} and reproduce the \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/evidence/kernel.txt}{kernel replay log}. Lean checks selected proof steps.
+In particular, \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/Recovery.lean}{\texttt{Recovery.lean}} checks steps in the inverse argument and \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/blob/v1.0.0/lean/SharpComparison.lean}{\texttt{SharpComparison.lean}} verifies the cancellation used in the sharpness construction.
+\begin{thebibliography}{9}
+\bibitem{ABS} C. Aistleitner, I. Berkes and K. Seip, \emph{GCD sums from Poisson integrals and systems of dilated functions}, J. Eur. Math. Soc. 17 (2015), 1517--1546. \href{https://arxiv.org/abs/1210.0741}{arXiv:1210.0741}.
+\bibitem{GS} R. Gounder and S. Schmidt, \emph{Extremal G\'al sums and local operator norms}, \href{https://github.com/Kohze/extremal-gal-sums/releases/tag/v1.0.0}{project release v1.0.0}.
+\bibitem{BE} P. Borwein and T. Erd\'elyi, \emph{The full M\"untz theorem in $C[0,1]$ and $L_1[0,1]$}, J. London Math. Soc. 54 (1996), 102--110. \href{https://doi.org/10.1112/jlms/54.1.102}{doi:10.1112/jlms/54.1.102}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{The large sieve}, Mathematika 20 (1973), 119--134, Theorem 2. \href{https://doi.org/10.1112/S0025579300004708}{doi:10.1112/S0025579300004708}.
+\bibitem{companion} R. Gounder and S. Schmidt, \emph{Prime moments and sharp multiplicative resonance}, \href{https://github.com/Kohze/prime-moments-multiplicative-resonance/releases/tag/v1.0.0}{research preprint, v1.0.0 (2026)}.
+\end{thebibliography}
+\end{document}

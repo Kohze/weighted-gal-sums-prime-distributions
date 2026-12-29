@@ -1,0 +1,12 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+leanchecker --verbose PrimeDrafts
+replaying PrimeDrafts.TensorSupport
+replaying PrimeDrafts.SharpComparison
+replaying PrimeDrafts.ScaleAverage
+replaying PrimeDrafts.Recovery
+replaying PrimeDrafts.PrimeTransfer
+replaying PrimeDrafts.PrimeCharacter
+replaying PrimeDrafts.OrderProfile
+replaying PrimeDrafts.MovingDisk
+exit code 0

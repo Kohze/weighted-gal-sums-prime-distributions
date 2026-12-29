@@ -1,0 +1,22 @@
+[
+  {
+    "trials": 24,
+    "matches": 66660
+  },
+  {
+    "cases": 270,
+    "largestScaledError": 0.05932329267754266,
+    "deltaCUpper": -0.044166211688517226
+  },
+  {
+    "N": 100000,
+    "primes": 9592,
+    "checks": 65,
+    "fourth": 1.9794812866884774,
+    "biasedSecond": 2.491347089762379
+  },
+  {
+    "checks": 15,
+    "maxAbsResidual": 1.6067435272746994e-09
+  }
+]
